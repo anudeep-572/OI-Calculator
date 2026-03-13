@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OI Data Analyzer - Professional Options Analysis</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Professional Options Analysis
+                    <span class="gradient-text">Made Simple</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Upload your Excel files and get instant insights into CE and PE options with advanced money flow analysis
+                </p>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="upload-container">
+                <div class="upload-card">
+                    <div class="upload-header">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h2>Upload Excel Files</h2>
+                        <p>Select up to 10 Excel files containing your options data</p>
+                    </div>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <div class="upload-icon">
+                                <i class="fas fa-file-excel"></i>
+                            </div>
+                            <h3>Drag & drop your files here</h3>
+                            <p>or click to browse</p>
+                            <input type="file" id="fileInput" multiple accept=".xlsx,.xls" hidden>
+                            <button class="upload-btn" id="browseBtn">
+                                <i class="fas fa-folder-open"></i>
+                                Browse Files
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="file-list-container" id="fileListContainer" style="display: none;">
+                        <h4>Selected Files</h4>
+                        <div class="file-list" id="fileList"></div>
+                    </div>
+
+                    <div class="upload-actions">
+                        <button class="process-btn" id="processBtn" disabled>
+                            <i class="fas fa-cogs"></i>
+                            Process Files
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-container">
+                <div class="results-header">
+                    <h2>Analysis Results</h2>
+                    <p>Top 10 highest money flow positions</p>
+                </div>
+
+                <div class="tables-grid">
+                    <!-- CE Table -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <div class="table-title">
+                                <i class="fas fa-arrow-trend-up"></i>
+                                <span>Call Options (CE)</span>
+                            </div>
+                            <div class="table-badge">Top 10</div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table" id="ceTable">
+                                <thead>
+                                    <tr>
+                                        <th>Strike Price</th>
+                                        <th>Money Flow</th>
+                                        <th>VWAP AA</th>
+                                        <th>Break Even</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ceTableBody">
+                                    <!-- Data will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- PE Table -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <div class="table-title">
+                                <i class="fas fa-arrow-trend-down"></i>
+                                <span>Put Options (PE)</span>
+                            </div>
+                            <div class="table-badge">Top 10</div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table" id="peTable">
+                                <thead>
+                                    <tr>
+                                        <th>Strike Price</th>
+                                        <th>Money Flow</th>
+                                        <th>VWAP AA</th>
+                                        <th>Break Even</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="peTableBody">
+                                    <!-- Data will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Processing your files...</h3>
+                <p>Analyzing options data and calculating money flows</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Made by Anudeep Reddy R.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
